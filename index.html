@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a1a;
+      --ink-soft: #555;
+      --line: #d8d5cf;
+      --cream: #faf8f4;
+      --sand: #f0ede6;
+      --accent: #3a5a3e;
+      --accent-hover: #2c4530;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      padding: 2rem 2.5rem;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .logo-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.1rem;
+      letter-spacing: -0.01em;
+    }
+
+    main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 5rem 2.5rem;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .left h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+
+    .left h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .left p {
+      font-size: 1rem;
+      color: var(--ink-soft);
+      line-height: 1.7;
+      font-weight: 300;
+      max-width: 360px;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--line);
+      margin: 2rem 0;
+    }
+
+    .detail {
+      font-size: 0.85rem;
+      color: var(--ink-soft);
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Netlify Form ─────────────────────────────────── */
+    /* The magic: name="contact" + netlify attribute + hidden input */
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--ink);
+      transition: border-color 0.2s;
+      outline: none;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      min-height: 160px;
+      line-height: 1.6;
+    }
+
+    button[type="submit"] {
+      margin-top: 0.5rem;
+      padding: 1rem 2.5rem;
+      background: var(--accent);
+      color: white;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    button[type="submit"]:hover { background: var(--accent-hover); }
+    button[type="submit"]:active { transform: scale(0.98); }
+
+    .success-msg {
+      display: none;
+      padding: 1rem 1.25rem;
+      background: #eef4ef;
+      border: 1px solid #c4d9c6;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    footer {
+      padding: 1.5rem 2.5rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.75rem;
+      color: var(--ink-soft);
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      main { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 3rem; }
+      .left p { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-dot"></div>
+    <span class="logo-text">Studio</span>
+  </header>
+
+  <main>
+    <div class="left">
+      <h1>Let's talk <em>about it.</em></h1>
+      <p>Have a question, idea, or just want to say hello? Send a message and we'll get back to you as soon as possible.</p>
+      <div class="divider"></div>
+      <p class="detail">We typically reply within 24 hours.</p>
+    </div>
+
+    <div class="right">
+      <!--
+        NETLIFY FORMS — como funciona:
+        1. O atributo `netlify` (ou data-netlify="true") diz ao Netlify para processar o form
+        2. `name="contact"` é o nome que aparece no dashboard do Netlify
+        3. O input oculto `form-name` é necessário para submissões via JS/AJAX
+        4. Por padrão, o Netlify envia os dados para o email da conta — configure em:
+           Site Settings → Forms → Form notifications → Add notification → Email
+      -->
+      <form
+        name="contact"
+        method="POST"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+      >
+        <!-- Campo honeypot anti-spam (oculto dos humanos) -->
+        <input type="hidden" name="form-name" value="contact" />
+        <p style="display:none;">
+          <label>Don't fill this out: <input name="bot-field" /></label>
+        </p>
+
+        <div class="field">
+          <label for="name">Your name</label>
+          <input type="text" id="name" name="name" placeholder="Jane Doe" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Write your message here…" required></textarea>
+        </div>
+
+        <div class="success-msg" id="success">
+          ✓ Message sent! We'll be in touch soon.
+        </div>
+
+        <button type="submit">Send message</button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    &copy; 2026 Studio. All rights reserved.
+  </footer>
+
+  <script>
+    // Submissão via fetch (sem redirecionar para página de sucesso do Netlify)
+    const form = document.querySelector('form');
+    const successMsg = document.getElementById('success');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new URLSearchParams(new FormData(form));
+      try {
+        await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data });
+        form.reset();
+        successMsg.style.display = 'block';
+      } catch (err) {
+        alert('Something went wrong. Please try again.');
+      }
+    });
+  </script>
+
+</body>
+</html>
